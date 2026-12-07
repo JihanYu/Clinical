@@ -31,7 +31,7 @@ surgery_emergent = st.selectbox('수술 긴급성', ['Elective', 'Urgent', 'Emer
 st.markdown('---')
 
 ##### --- 2. RCRI (Revised Cardiac Risk Index) --- #####
-st.header('① RCRI — 심장 위험 (Revised Cardiac Risk Index)')
+st.header('[1] RCRI - 심장 위험 (Revised Cardiac Risk Index)')
 st.caption('Lee et al., Circulation 1999')
 
 rcri_items = {}
@@ -63,13 +63,13 @@ st.markdown(f"""
 st.markdown('---')
 
 ##### --- 3. ARISCAT (폐 합병증 위험) --- #####
-st.header('② ARISCAT — 폐 합병증 위험')
+st.header('[2] ARISCAT - 폐 합병증 위험')
 st.caption('Canet et al., Anesthesiology 2010')
 
 ariscat_cols = st.columns(3)
 with ariscat_cols[0]:
     age = st.number_input('나이 (세)', min_value=12, max_value=120, value=65)
-    preop_spO2 = st.number_input('기저 SpO₂ (%)', min_value=50, max_value=100, value=97)
+    preop_spO2 = st.number_input('기저 SpO2 (%)', min_value=50, max_value=100, value=97)
 with ariscat_cols[1]:
     recent_resp = st.checkbox('최근 1개월 내 호흡기 감염 증상')
     hemoglobin = st.number_input('Hb (g/dL)', min_value=5.0, max_value=20.0, value=12.0)
@@ -121,7 +121,7 @@ st.markdown(f"""
 st.markdown('---')
 
 ##### --- 4. ASA & METs --- #####
-st.header('③ ASA 분류 및 기능적 상태')
+st.header('[3] ASA 분류 및 기능적 상태')
 
 asa_class_options = {
     'ASA I'  : '건강한 환자',
@@ -149,7 +149,7 @@ functional_capacity = st.selectbox(
 st.markdown('---')
 
 ##### --- 5. CCI (Charlson Comorbidity Index) --- #####
-st.header('④ CCI — 동반 질환 지수 (Charlson Comorbidity Index)')
+st.header('[4] CCI - 동반 질환 지수 (Charlson Comorbidity Index)')
 st.caption('Charlson et al., 1987 / 10년 사망률 추정 보조 지표')
 
 cci_col1, cci_col2 = st.columns(2)
@@ -199,7 +199,7 @@ st.markdown(f'- **10년 추정 사망률**: {cci_mortality}')
 st.markdown('---')
 
 ##### --- 6. mFI-5 (Modified Frailty Index) --- #####
-st.header('⑤ mFI-5 — 허약 지수 (Modified Frailty Index-5)')
+st.header('[5] mFI-5 - 허약 지수 (Modified Frailty Index-5)')
 st.caption('Subramaniam et al., 2018 / 65세 이상 고령 환자에서 수술 후 합병증·사망 예측')
 
 mfi_col1, mfi_col2 = st.columns(2)
@@ -218,10 +218,10 @@ if mfi_score == 0:
     mfi_risk_note = '수술 위험도 추가 상승 없음'
 elif mfi_score <= 2:
     mfi_level = '경도 허약 (Pre-frail / Mildly frail)'
-    mfi_risk_note = '수술 후 합병증·사망 위험 중등도 상승'
+    mfi_risk_note = '수술 후 합병증/사망 위험 중등도 상승'
 else:
-    mfi_level = '중등도~중증 허약 (Moderately-severely frail)'
-    mfi_risk_note = '수술 후 합병증·사망 위험 유의하게 상승 — 수술 전 최적화 및 가족 면담 권고'
+    mfi_level = '중등도 이상 허약 (Moderately-severely frail)'
+    mfi_risk_note = '수술 후 합병증/사망 위험 유의하게 상승 - 수술 전 최적화 및 가족 면담 권고'
 
 st.info(f'**mFI-5 점수: {mfi_score}/5**')
 st.markdown(f"""
@@ -237,49 +237,49 @@ recommendations = []
 
 # RCRI
 if rcri_score >= 3:
-    recommendations.append('**[심장]** 고위험 심혈관 상태 (MACE 위험 >10%)')
-    recommendations.append('  → 비침습적 심장 검사(부하심초음파 또는 핵의학 검사) 및 심장내과 추가 협진 고려 요망')
+    recommendations.append('[심장] 고위험 심혈관 상태 (MACE 위험 10% 초과)')
+    recommendations.append('  -> 비침습적 심장 검사(부하심초음파 또는 핵의학 검사) 및 심장내과 추가 협진 고려 요망')
 elif rcri_score == 2:
-    recommendations.append('**[심장]** 중등도 심혈관 위험 (MACE 위험 약 5%)')
-    recommendations.append('  → 기능 상태(METs)가 4 미만이거나 고위험 수술인 경우 비침습적 심장 검사 검토 권고')
+    recommendations.append('[심장] 중등도 심혈관 위험 (MACE 위험 약 5%)')
+    recommendations.append('  -> 기능 상태(METs)가 4 미만이거나 고위험 수술인 경우 비침습적 심장 검사 검토 권고')
 elif rcri_score == 1:
-    recommendations.append('**[심장]** 경도 심혈관 위험 (MACE 위험 약 1.1%)')
-    recommendations.append('  → 현재 심혈관 위험도는 낮은 편으로, 임상적으로 명백한 활동성 심장 질환이 없다면 추가 검사 없이 수술 진행 가능')
+    recommendations.append('[심장] 경도 심혈관 위험 (MACE 위험 약 1.1%)')
+    recommendations.append('  -> 현재 심혈관 위험도는 낮은 편으로, 활동성 심장 질환이 없다면 추가 검사 없이 수술 진행 가능')
 else:
-    recommendations.append('**[심장]** 저위험 심혈관 상태 (MACE 위험 약 0.5%)')
-    recommendations.append('  → 심혈관계 추가 검사 없이 수술 진행 가능')
+    recommendations.append('[심장] 저위험 심혈관 상태 (MACE 위험 약 0.5%)')
+    recommendations.append('  -> 심혈관계 추가 검사 없이 수술 진행 가능')
 
 # ARISCAT
 if ariscat_score >= 45:
-    recommendations.append(f'**[호흡기]** 고위험 폐합병증 위험 ({ariscat_cx_risk})')
-    recommendations.append('  → 수술 전 폐 최적화(금연 최소 4주, 흡입기 조정, 호흡기 재활) 및 수술 후 집중 호흡기 감시 권고')
+    recommendations.append(f'[호흡기] 고위험 폐합병증 위험 ({ariscat_cx_risk})')
+    recommendations.append('  -> 수술 전 폐 최적화(금연 최소 4주, 흡입기 조정, 호흡기 재활) 및 수술 후 집중 호흡기 감시 권고')
 elif ariscat_score >= 26:
-    recommendations.append(f'**[호흡기]** 중등도 폐합병증 위험 ({ariscat_cx_risk})')
-    recommendations.append('  → 수술 전후 호흡기 관리 및 위험 인자(흡연, 저산소혈증) 교정 권고')
+    recommendations.append(f'[호흡기] 중등도 폐합병증 위험 ({ariscat_cx_risk})')
+    recommendations.append('  -> 수술 전후 호흡기 관리 및 위험 인자(흡연, 저산소혈증) 교정 권고')
 else:
-    recommendations.append(f'**[호흡기]** 저위험 폐합병증 위험 ({ariscat_cx_risk})')
-    recommendations.append('  → 표준적인 수술 후 호흡기 관리 지침 준수')
+    recommendations.append(f'[호흡기] 저위험 폐합병증 위험 ({ariscat_cx_risk})')
+    recommendations.append('  -> 표준적인 수술 후 호흡기 관리 지침 준수')
 
 # Functional capacity
 if functional_capacity == '불가능 (< 4 METs)':
-    recommendations.append('**[기능]** 기능적 능력 4 METs 미만으로 추정')
-    recommendations.append('  → 심폐 기능 저하 가능성 — RCRI 점수와 종합하여 추가 심장/폐 기능 평가 고려')
+    recommendations.append('[기능] 기능적 능력 4 METs 미만으로 추정')
+    recommendations.append('  -> 심폐 기능 저하 가능성, RCRI 점수와 종합하여 추가 심장/폐 기능 평가 고려')
 
 # CCI
 if cci_score_with_age >= 4:
-    recommendations.append(f'**[동반 질환]** CCI 나이 보정 점수 {cci_score_with_age}점 — 중증 동반 질환 부담')
-    recommendations.append('  → 주요 동반 질환 수술 전 최적화 필요; 수술 후 집중 관리 계획 수립 권고')
+    recommendations.append(f'[동반 질환] CCI 나이 보정 점수 {cci_score_with_age}점 - 중증 동반 질환 부담')
+    recommendations.append('  -> 주요 동반 질환 수술 전 최적화 필요, 수술 후 집중 관리 계획 수립 권고')
 elif cci_score_with_age >= 2:
-    recommendations.append(f'**[동반 질환]** CCI 나이 보정 점수 {cci_score_with_age}점 — 중등도 동반 질환 부담')
-    recommendations.append('  → 각 만성 질환 수술 전 안정 상태 확인 권고')
+    recommendations.append(f'[동반 질환] CCI 나이 보정 점수 {cci_score_with_age}점 - 중등도 동반 질환 부담')
+    recommendations.append('  -> 각 만성 질환 수술 전 안정 상태 확인 권고')
 
 # mFI-5
 if mfi_score >= 3:
-    recommendations.append(f'**[허약]** mFI-5 {mfi_score}/5 — 중등도~중증 허약 상태')
-    recommendations.append('  → 수술 위험 및 예후에 대한 환자·가족 충분한 설명, 수술 전 영양 상태 및 ADL 최적화 권고')
+    recommendations.append(f'[허약] mFI-5 {mfi_score}/5 - 중등도 이상 허약 상태')
+    recommendations.append('  -> 수술 위험 및 예후에 대한 환자/가족 충분한 설명, 수술 전 영양 상태 및 ADL 최적화 권고')
 elif mfi_score >= 1:
-    recommendations.append(f'**[허약]** mFI-5 {mfi_score}/5 — 경도 허약 의심')
-    recommendations.append('  → 수술 후 조기 보행 및 재활 계획 수립 권고')
+    recommendations.append(f'[허약] mFI-5 {mfi_score}/5 - 경도 허약 의심')
+    recommendations.append('  -> 수술 후 조기 보행 및 재활 계획 수립 권고')
 
 # 추가 의견
 st.subheader('추가 의견')
@@ -294,7 +294,7 @@ st.markdown('---')
 
 final_recommendation_text = '\n'.join([f'- {r}' for r in recommendations])
 
-final_comments = """수술 후 흉통, 호흡곤란, 심계항진, 복부 불편감 등의 증상 발생 시 재의뢰 바랍니다.
+final_comments = """수술 후 흉통, 호흡곤란, 심계항진, 복부 불편감 등의 증상 발생 시 즉시 재의뢰 바랍니다.
 협진 의뢰해 주셔서 감사합니다.
 
 내과 유지한 배상"""
@@ -305,12 +305,9 @@ ariscat_note = f'{ariscat_score}점 → 폐합병증 위험 {ariscat_cx_risk} ({
 cci_note = f'{cci_score}점 (나이 보정 {cci_score_with_age}점) → 10년 추정 사망률 {cci_mortality}'
 mfi_note = f'{mfi_score}/5점 → {mfi_level}'
 
-report = f"""
-▣ 수술 전 내과 협진 보고서
+report = f"""[수술 전 내과 협진 보고서]
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-1. 주요 소견 및 검사 결과
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+=== 1. 주요 소견 및 검사 결과 ===
 [증 상] {sx}
 [과거력] {phx}
 
@@ -321,29 +318,22 @@ report = f"""
 [신체 검진]
 {pe}
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-2. 수술 위험도 평가 요약
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-· ASA-PS      : {asa_selected} ({asa_desc})
-· 기능 상태   : {functional_capacity}
-· RCRI        : {rcri_note}
-· ARISCAT     : {ariscat_note}
-· CCI         : {cci_note}
-· mFI-5       : {mfi_note}
+=== 2. 수술 위험도 평가 요약 ===
+- ASA-PS      : {asa_selected} ({asa_desc})
+- 기능 상태   : {functional_capacity}
+- RCRI        : {rcri_note}
+- ARISCAT     : {ariscat_note}
+- CCI         : {cci_note}
+- mFI-5       : {mfi_note}
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-3. 통합 협진 권고
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+=== 3. 통합 협진 권고 ===
 {final_recommendation_text}
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-4. 추가 의견
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+=== 4. 추가 의견 ===
 {add_comm}
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 {final_comments}
 """
 
-if st.button('📋 최종 협진 보고서 생성', type='primary'):
+if st.button('최종 협진 보고서 생성', type='primary'):
     st.text_area('최종 협진 보고서 (복사하여 EMR에 붙여넣기)', report, height=900)
